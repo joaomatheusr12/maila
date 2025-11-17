@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação do Local - ItaimTour</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #22543d;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-stars span {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ccc;
+            transition: color 0.2s;
+        }
+
+        .rating-stars .active {
+            color: #FFD700;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            resize: none;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #22543d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background-color: #22543d;
+        }
+
+        .map-container {
+            margin-top: 20px;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ItaimTour</h1>
+    </header>
+
+    <main>
+        <h2>Avalie este Local</h2>
+
+        <div class="rating-stars">
+            <span data-value="1">&#9733;</span>
+            <span data-value="2">&#9733;</span>
+            <span data-value="3">&#9733;</span>
+            <span data-value="4">&#9733;</span>
+            <span data-value="5">&#9733;</span>
+        </div>
+
+        <textarea placeholder="Escreva sua avaliação..."></textarea>
+
+        <button id="submitReview">Enviar Avaliação</button>
+
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.4000203912495!2d-46.65440128449749!3d-23.56455146781969!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c1d8e79e35%3A0xa3e485f2b08954c7!2sAv.%20Itaim%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </main>
+
+    <script>
+        const stars = document.querySelectorAll('.rating-stars span');
+        let rating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                rating = star.getAttribute('data-value');
+                updateStars(rating);
+            });
+
+            star.addEventListener('mouseover', () => {
+                updateStars(star.getAttribute('data-value'));
+            });
+
+            star.addEventListener('mouseout', () => {
+                updateStars(rating);
+            });
+        });
+
+        function updateStars(ratingValue) {
+            stars.forEach(star => {
+                if(star.getAttribute('data-value') <= ratingValue) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        document.getElementById('submitReview').addEventListener('click', () => {
+            const reviewText = document.querySelector('textarea').value;
+            if(rating == 0 || reviewText.trim() === "") {
+                alert("Por favor, selecione uma nota e escreva sua avaliação.");
+                return;
+            }
+
+            alert(`Avaliação enviada!\nNota: ${rating}\nComentário: ${reviewText}`);
+        });
+    </script>
+</body>
+</html>

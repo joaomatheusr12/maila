@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ItaimTour</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+    <h1>ItaimTour</h1>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="locais.html" class="ativo">Locais</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <!-- Botão Add Local -->
+    <button id="btnAddLocal">Add Local</button>
+</header>
+
+<script>
+    const btn = document.getElementById("btnAddLocal");
+    let pressTimer;
+
+    // Quando pressiona (mouse ou dedo)
+    btn.addEventListener("mousedown", startPress);
+    btn.addEventListener("touchstart", startPress);
+
+    // Quando solta
+    btn.addEventListener("mouseup", endPress);
+    btn.addEventListener("mouseleave", endPress);
+    btn.addEventListener("touchend", endPress);
+
+    function startPress() {
+        pressTimer = setTimeout(() => {
+            window.location.href = "add-local-admin.html"; // 👈 Página do clique longo
+        }, 700); // 700ms = segurou
+    }
+
+    function endPress() {
+        clearTimeout(pressTimer);
+    }
+
+    // Clique curto
+    btn.addEventListener("click", () => {
+        window.location.href = "add-local.html"; // 👈 Página do clique normal
+    });
+</script>
+
+
+    <section class="login-container">
+        <h2>Entrar no ItaimTour</h2>
+        <p class="descricao"> ver e dá avaliações e muito mais.</p>
+
+        <div class="login-box">
+            <label for="user">E-mail ou Usuário:</label>
+            <input type="text" id="user" placeholder="Digite seu e-mail ou usuário">
+
+            <label for="password">Senha:</label>
+            <input type="password" id="password" placeholder="Digite sua senha">
+
+            <button onclick="login()">Entrar</button>
+        </div>
+
+        <p class="info">Não tem conta? <a href="#">Cadastre-se</a></p>
+        
+    </section>
+
+    
+
+    <script src="js/script.js"></script>
+>
+</body>
+</html>

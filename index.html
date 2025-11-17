@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItaimTour - Início</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+    <h1>ItaimTour</h1>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="locais.html" class="ativo">Locais</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    
+    <button id="btnAddLocal">Add Local</button>
+</header>
+
+<script>
+    const btn = document.getElementById("btnAddLocal");
+    let pressTimer;
+
+    // Quando pressiona (mouse ou dedo)
+    btn.addEventListener("mousedown", startPress);
+    btn.addEventListener("touchstart", startPress);
+
+    // Quando solta
+    btn.addEventListener("mouseup", endPress);
+    btn.addEventListener("mouseleave", endPress);
+    btn.addEventListener("touchend", endPress);
+
+    function startPress() {
+        pressTimer = setTimeout(() => {
+            window.location.href = "add-local-admin.html"; // 👈 Página do clique longo
+        }, 700); // 700ms = segurou
+    }
+
+    function endPress() {
+        clearTimeout(pressTimer);
+    }
+
+    // Clique curto
+    btn.addEventListener("click", () => {
+        window.location.href = "add-local.html"; // 👈 Página do clique normal
+    });
+</script>
+
+    <!-- Seção de busca -->
+    <section class="busca">
+        <input type="text" id="searchInput" placeholder="Pesquisar locais por nome ou categoria...">
+        <button onclick="pesquisar()">Buscar</button>
+    </section>
+
+    <!-- Mapa Google Maps -->
+    <section id="mapa">
+        <h2>Explore Itaim e Região</h2>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.567855900373!2d-41.468!3d-7.218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7b8e9d2c35bed0f%3A0xadb251b278e41b1f!2sItaim%2C%20Piau%C3%AD!5e0!3m2!1spt-BR!2sbr!4v000000000"
+            width="100%" height="350" allowfullscreen="" loading="lazy">
+        </iframe>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

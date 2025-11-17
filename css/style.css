@@ -1,0 +1,253 @@
+/* ================================
+   ESTILO GERAL
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* ================================
+   CABEÇALHO
+================================= */
+header {
+    background-color: #2d6a4f;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   SEÇÃO DE BUSCA
+================================= */
+.busca {
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.busca input {
+    padding: 10px;
+    width: 60%;
+    max-width: 400px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.busca button {
+    padding: 10px 15px;
+    background-color: #2d6a4f;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+.busca button:hover {
+    background-color: #22543d;
+}
+
+/* ================================
+   MAPA
+================================= */
+#mapa {
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    margin-top: 10px;
+}
+
+#mapa h2 {
+    margin-bottom: 10px;
+}
+
+/* ================================
+   RODAPÉ
+================================= */
+footer {
+    background-color: #2d6a4f;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* ================================
+   RESPONSIVIDADE
+================================= */
+@media (max-width: 768px) {
+    nav a {
+        margin-left: 10px;
+        font-size: 14px;
+    }
+
+    .busca input {
+        width: 70%;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header nav {
+        margin-top: 10px;
+    }
+}
+/* ================================
+   LOGIN
+================================= */
+.login-container {
+    max-width: 400px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-box input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.login-box button {
+    padding: 10px;
+    background-color: #2d6a4f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background-color: #22543d;
+}
+
+.info {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+/* ================================
+   ACESSO NEGADO
+================================= */
+.acesso-negado {
+    max-width: 450px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.acesso-negado h2 {
+    color: #2d6a4f;
+    margin-bottom: 10px;
+}
+
+.acesso-negado p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.btn-voltar {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2d6a4f;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.btn-voltar:hover {
+    background-color: #22543d;
+}
+/* ================================
+   PÁGINA ADMIN - ADICIONAR LOCAL
+================================= */
+.admin-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.admin-container h2 {
+    text-align: center;
+    color: #2d6a4f;
+    margin-bottom: 20px;
+}
+
+.form-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-admin label {
+    font-weight: bold;
+    color: #333;
+}
+
+.form-admin input,
+.form-admin textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-admin button {
+    padding: 12px;
+    background-color: #2d6a4f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.form-admin button:hover {
+    background-color: #22543d;
+}
